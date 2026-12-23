@@ -7,6 +7,7 @@ export default function EmpView(){
 
     const [info, setInfo] = useState({});
 
+    
     useEffect(() => {
         getUser();
     }, []);
