@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "../app.css"
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function EmpList(){
 
@@ -67,6 +67,13 @@ export default function EmpList(){
                     </tbody>
                 </table>
 
+                <div>
+                    <button onClick={() => {
+                        navigate("/emp/add")
+                    }}>
+                        사원 등록
+                    </button>
+                </div>
             </div>
         </>
     );

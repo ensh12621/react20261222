@@ -39,10 +39,58 @@ router.get(`/`, async (req, res) => {
 });
 
 
+router.post("/", async (req, res) => {
+    const {empNo, eName, job, sal, deptNo} = req.body;
+
+    try{
+        await connection.execute(`INSERT INTO EMP(EMPNO, ENAME, JOB, SAL, DEPTNO) VALUES (:empNo, :eName, :job, :sal, :deptNo)`,
+            {empNo, eName, job, sal, deptNo},
+            {autoCommit: true}
+        );
+
+        res.json({
+
+        });
+
+    }catch(err){
+
+    }
+ });
+
+router.get(`/job-list`, async (req, res) => {
+    // const { } = req.params;
+
+    try {
+        const query = `SELECT DISTINCT JOB FROM EMP`;
+        const result = await connection.execute(query);
+        const columnNames = result.metaData.map(column => column.name)
+        const rows = result.rows.map(row => {
+            const obj = {};
+            columnNames.forEach((columnName, idx) => {
+                obj[columnName] = row[idx]
+            });
+            return obj;
+        })
+
+        res.json({
+            success: true,
+            info: rows
+        });
+
+
+    } catch (error) {
+        console.error('Error executing query', error);
+        res.status(500).json({
+            success: false,
+            message: 'Error executing query',
+        });
+    }
+});
+
+
 router.get(`/:empNo`, async (req, res) => {
     const { empNo } = req.params;
 
-    console.log("single");
     try {
         const query = `SELECT * FROM EMP WHERE EMPNO = ${empNo}`;
         const result = await connection.execute(query);
@@ -69,6 +117,41 @@ router.get(`/:empNo`, async (req, res) => {
         });
     }
 });
+
+
+router.put(`/:empNo`, async (req, res) => {
+    const { empNo } = req.params;
+    const { eName, job, sal, deptNo} = req.body;
+
+    try {
+        const query = `UPDATE EMP SET ENAME = :eName, JOB = :job, SAL= :sal, DEPTNO = :deptNo WHERE EMPNO = :empNo`;
+        const result = await connection.execute(query, 
+                        [eName, job, sal, deptNo, empNo],{
+                            autoCommit:true
+                        });
+
+        if(result.rowsAffected == 1){
+            res.json({
+                success: true,
+            });
+        }else{
+            res.json({
+                success: false
+            });
+        }
+            
+        
+
+
+    } catch (error) {
+        console.error('Error executing query', error);
+        res.status(500).json({
+            success: false,
+            message: 'Error executing query',
+        });
+    }
+});
+
 
 
 router.delete("/:empNo", async function (req, res) {

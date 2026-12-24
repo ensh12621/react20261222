@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 export default function EmpView(){
     const {empNo} = useParams();
 
     const [info, setInfo] = useState({});
-
+    const navigate = useNavigate();
     
     useEffect(() => {
         getUser();
@@ -23,9 +23,14 @@ export default function EmpView(){
 
     }
 
+    const handleEdit = () => {
+        navigate(`/emp/edit/${empNo}`);
+    };
+
     return (
         <>
-            
+
+           <button onClick={handleEdit}>수정</button> 
         </>
     );
 }

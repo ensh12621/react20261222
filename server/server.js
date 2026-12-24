@@ -7,7 +7,7 @@ var QRCode = require('qrcode')
 var cron = require("node-cron");
 
 const empRouter = require("./routes/emp");
-
+const userRouter = require("./routes/user");
 
 const app = express();
 app.use(cors());
@@ -43,6 +43,7 @@ async function startServer() {
     connection = await db.getConnection();
 
     empRouter.setConnection(connection);
+    userRouter.setConnection(connection);
 
     // studentRouter.setConnection(connection);
     // professorRouter.setConnection(connection);
@@ -50,7 +51,8 @@ async function startServer() {
     // excelRouter.setConnection(connection);
 
     app.use("/emp", empRouter);
-
+    app.use("/user", userRouter);
+    
     // app.use("/student", studentRouter);
     // app.use("/professor", professorRouter);
     // app.use("/user", userRouter);
